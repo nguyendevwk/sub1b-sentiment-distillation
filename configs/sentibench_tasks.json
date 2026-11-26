@@ -1,0 +1,18 @@
+{
+  "benchmark": "SentiBench-v1",
+  "total_test_samples": 11974,
+  "tasks": [
+    {"name": "sc/sst2", "family": "BSA", "type": "classification", "batch_size": 64, "test_samples": 1821},
+    {"name": "sc/twitter", "family": "BSA", "type": "classification", "batch_size": 64, "test_samples": 1000},
+    {"name": "sc/imdb", "family": "BSA", "type": "classification", "batch_size": 16, "test_samples": 1000},
+    {"name": "sc/yelp2", "family": "BSA", "type": "classification", "batch_size": 16, "test_samples": 1000},
+    {"name": "multifaced/tweeteval", "family": "MSA", "type": "classification", "batch_size": 64, "test_samples": 1421},
+    {"name": "multifaced/intimacy", "family": "MSA", "type": "classification", "batch_size": 64, "test_samples": 396},
+    {"name": "multifaced/irony18", "family": "MSA", "type": "classification", "batch_size": 64, "test_samples": 784},
+    {"name": "multifaced/pstance", "family": "MSA", "type": "classification", "batch_size": 64, "test_samples": 2157},
+    {"name": "absa/acsa_rest16", "family": "ABSA", "type": "structured", "batch_size": 16, "test_samples": 676},
+    {"name": "absa/atsa_rest16", "family": "ABSA", "type": "structured", "batch_size": 16, "test_samples": 676},
+    {"name": "absa/opener", "family": "FSA", "type": "structured", "batch_size": 16, "test_samples": 499},
+    {"name": "absa/asqp_rest16", "family": "FSA", "type": "structured", "batch_size": 16, "test_samples": 544}
+  ]
+}
