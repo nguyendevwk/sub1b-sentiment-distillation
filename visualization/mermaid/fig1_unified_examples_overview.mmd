@@ -1,0 +1,38 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Times New Roman, DejaVu Serif, serif', 'fontSize': '15px', 'lineColor': '#334155'}}}%%
+flowchart LR
+    subgraph IN["Đầu vào thực tế trên SentiBench (N = 11.974)"]
+        direction TB
+        B1["<b>1. BSA — Twitter17 (mẫu #1)</b><br/>'@user Bull vs Corbin is the gold standard<br/>for bad no DQ matches, this was a close...'<br/><i>Nhãn chuẩn: neutral</i>"]
+        M1["<b>2. MSA — Irony18 (mẫu #1)</b><br/>'Just walked in to #Starbucks and asked<br/>for a tall blonde Hahahaha #irony'<br/><i>Nhãn chuẩn: irony</i>"]
+        F1["<b>3. ABSA/FSA — ASQP (mẫu #0)</b><br/>'I waited for 10-15 minutes for service<br/>ordered a beer &amp; was never served again.'<br/><i>Chuẩn: [('service general','service',...)]</i>"]
+    end
+
+    subgraph MODEL["Đơn mô hình duy nhất (Không Router)"]
+        direction TB
+        LM["<b>Qwen3-0.6B (606M)</b><br/>+ 1 LoRA Adapter (r = 64, 7 module)<br/>• Định dạng 4-Shot ICL đồng bộ<br/>• Chunked Target-Only CE (128 tok)<br/>• Stop Strings chống tràn ngữ cảnh<br/>• VRAM suy luận: ~2,4 GB (Tesla T4)"]
+    end
+
+    subgraph OUT["Đầu ra thực đo: Đối chứng &amp; Đề xuất"]
+        direction TB
+        B2["<b>BSA (Twitter17: 48,73% → 66,58%)</b><br/>Base: positive (sai) → Only 4-Shot: <b>neutral (đúng)</b><br/><i>Trung bình 4 tập BSA: 77,26% → 85,86%</i>"]
+        M2["<b>MSA (Irony18 &amp; Intimacy)</b><br/>Pure SFT: non-irony (sai) → Only 4-Shot: <b>irony (đúng)</b><br/><i>MSA tăng +5,97 pp so với Pure SFT (p &lt; 0,0001)</i>"]
+        F2["<b>FSA (ASQP: 9,59% → 40,58%)</b><br/>Base: lỗi cú pháp → Only 4-Shot: <b>tuple hợp lệ</b><br/><i>Trung bình 4 tập FSA: 25,34% → 55,44%</i>"]
+    end
+
+    B1 --> LM
+    M1 --> LM
+    F1 --> LM
+    LM --> B2
+    LM --> M2
+    LM --> F2
+
+    style IN fill:#f8fafc,stroke:#64748b,stroke-width:1.2px,color:#0f172a
+    style MODEL fill:#eef2ff,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a
+    style OUT fill:#f8fafc,stroke:#64748b,stroke-width:1.2px,color:#0f172a
+    style B1 fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    style B2 fill:#eff6ff,stroke:#1d4ed8,stroke-width:1.5px,color:#0f172a
+    style M1 fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#0f172a
+    style M2 fill:#f0fdfa,stroke:#0f766e,stroke-width:1.5px,color:#0f172a
+    style F1 fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#0f172a
+    style F2 fill:#fffbeb,stroke:#b45309,stroke-width:1.5px,color:#0f172a
+    style LM fill:#ffffff,stroke:#1e3a8a,stroke-width:2px,color:#0f172a

@@ -1,0 +1,30 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Times New Roman, DejaVu Serif, serif', 'fontSize': '15px', 'lineColor': '#334155'}}}%%
+flowchart TB
+    subgraph S1["(a) Tối ưu bộ nhớ VRAM: Chunked Target-Only Cross-Entropy (PM-SN-SeqKD)"]
+        direction LR
+        SEQ["<b>Chuỗi 4-Shot đầu vào (L = 2.048, V = 151.936)</b><br/>Prompt 4-Shot (~1.960 tok, mask = -100) + Đích (~20–80 tok)"]
+        MASK["<b>Lọc vị trí y ≠ -100</b><br/>Chỉ giữ ~3% token đích<br/>Bỏ bản sao fp32 4,98 GB"]
+        CHUNK["<b>Cắt khối C = 128 token</b><br/>Tính Cross-Entropy cục bộ fp32<br/>VRAM đỉnh: ~12,4 / 15 GB (T4)"]
+        NORM["<b>Chuẩn hóa theo mẫu (1/|T_i|)</b><br/>Cân bằng gradient nhãn ngắn<br/>với chuỗi cấu trúc FSA dài"]
+        SEQ --> MASK --> CHUNK --> NORM
+    end
+
+    subgraph S2["(b) Khắc phục lệch định dạng huấn luyện–suy luận (Pha 3 → Pha 4b)"]
+        direction LR
+        P3["<b>Pha 3: Lệch định dạng (0-Shot)</b><br/>Train: 5.595 FSA + 4.000 mẫu 0-shot<br/>Thi: 4-Shot ICL trên 12 tập<br/><i>Twitter17 giảm 60,96% → 49,04%</i>"]
+        P4["<b>Pha 4b: Only 4-Shot (11.095 mẫu)</b><br/>5.595 FSA-Gold + 3.700 mẫu 4-Shot<br/>(phân phối tự nhiên) + 1.800 mẫu 80k<br/><i>SHA-256: 0% rò rỉ Test và Dev</i>"]
+        RES["<b>Kết quả kiểm định (N = 11.974)</b><br/>Avg-12 đạt <b>67,28%</b> (3 seed: 66,68 ± 0,57%)<br/>Twitter17: 66,58% | Intimacy: 48,99%<br/><i>Thắng 0-Shot Upsample +3,83 pp (p &lt; 0,0001)</i>"]
+        P3 -->|"Đồng bộ 4-Shot &amp; bỏ upsampling"| P4 -->|"LoRA r = 64 (7 module)"| RES
+    end
+
+    S1 ~~~ S2
+
+    style S1 fill:#f8fafc,stroke:#1e3a8a,stroke-width:1.2px,color:#0f172a
+    style S2 fill:#f8fafc,stroke:#0f766e,stroke-width:1.2px,color:#0f172a
+    style SEQ fill:#eff6ff,stroke:#2563eb,stroke-width:1.4px,color:#0f172a
+    style MASK fill:#eff6ff,stroke:#2563eb,stroke-width:1.4px,color:#0f172a
+    style CHUNK fill:#f0fdf4,stroke:#15803d,stroke-width:1.5px,color:#0f172a
+    style NORM fill:#f0fdf4,stroke:#15803d,stroke-width:1.5px,color:#0f172a
+    style P3 fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px,color:#0f172a
+    style P4 fill:#eff6ff,stroke:#1d4ed8,stroke-width:1.5px,color:#0f172a
+    style RES fill:#f0fdf4,stroke:#15803d,stroke-width:1.8px,color:#0f172a

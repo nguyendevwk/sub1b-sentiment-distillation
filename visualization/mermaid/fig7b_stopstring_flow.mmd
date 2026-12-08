@@ -1,0 +1,15 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Times New Roman, DejaVu Serif, serif', 'fontSize': '15px', 'lineColor': '#334155'}}}%%
+flowchart LR
+    INP["<b>Đầu vào Opener SSA (mẫu #0)</b><br/>'So wonderful to see people go to work<br/>smiling and leave work still smiling...'"]
+    GEN["<b>Qwen3-0.6B sinh chuỗi</b><br/>[('NULL', 'NULL', 'NULL', 'NULL')]"]
+    NOSTOP["<b>Không dùng Stop Strings</b><br/>Sinh tràn thêm văn xuôi:<br/><i>Now, let's analyze 'It is very dirty.'...</i><br/>→ Parser trích nhầm tuple giả, tốn 3× thời gian"]
+    STOP["<b>Có Stop Strings (']⏎', '⏎⏎', '⏎Sentence:')</b><br/>Dừng đúng tại biên đóng ']'<br/>→ Giảm hơn 97% lỗi Prompt Bleeding<br/>trên cả 4 tập ABSA/FSA"]
+
+    INP --> GEN
+    GEN -->|"Mặc định"| NOSTOP
+    GEN -->|"Kích hoạt chuỗi dừng"| STOP
+
+    style INP fill:#eff6ff,stroke:#2563eb,stroke-width:1.4px,color:#0f172a
+    style GEN fill:#f8fafc,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a
+    style NOSTOP fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px,color:#0f172a
+    style STOP fill:#f0fdf4,stroke:#15803d,stroke-width:1.6px,color:#0f172a
