@@ -3,94 +3,97 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20%26%20Data-yellow)](https://huggingface.co/nguyendevwk/qwen3-0.6b-sentibench-distill)
 
-Official public release of our unified, memory-efficient knowledge distillation pipeline for **Sub-1B Unified Sentiment Analysis** (`Qwen/Qwen3-0.6B`) evaluated across all **12 SentiBench tasks** ($N = 11,974$ test samples; zero subsampling, zero task-specific routing).
+Official public release of our unified, memory-efficient knowledge distillation and format-aligned 4-shot replay pipeline for **Sub-1B Unified Sentiment Analysis** (`Qwen/Qwen3-0.6B`, cross-validated on `Qwen/Qwen2.5-0.5B-Instruct` and `unsloth/Llama-3.2-1B-Instruct`) evaluated on **100% of SentiBench (12/12 tasks, $N = 11,974$ test samples; zero subsampling, zero task routing, 0% SHA-256 test leakage)**.
 
 ---
 
-## Key Contributions
+## Key Contributions & Fairness Boundary
 
-1. **Sliced Target Logits (`C = 128`) & PM-SN-SeqKD (`Stage 1`):**
-   - Computes `fp32` cross-entropy strictly on valid response tokens in chunks of $C = 128$, cutting peak logits memory by **~94%** and enabling stable 2,048-token distillation of `Qwen3-0.6B` (`|V| = 151,936`) on a single 15 GB GPU.
-   - Prompt-Masked Sample-Normalized Sequence KD (`replay_ratio = 0.10`) prevents response-length bias across heterogeneous tasks.
-2. **5-Gate IFD Filtering & Cascaded-TAKD-FSA (`Stage 2`):**
-   - Bridges the sub-1B capacity gap on structured extraction (`ATSA`, `ACSA`, `ASQP`, `Opener SSA`) via a 3B teaching assistant and strict SHA-256 zero-leakage + `IFD <= 1.0` data curation, lifting `Avg-12 F1` from **52.36%** to **63.82%** (`+11.46 pp`).
-3. **FCB-Replay (`Stage 3`):**
-   - Combines **4-Shot Format Alignment** with **Class-Balanced Upsampling** (`TARGET_QUOTAS`, 11,095 total samples), lifting `Avg-12 F1` to **66.71%** (seed 42; **65.73 ± 0.94%** across seeds 42/43/44) and outperforming `Base Raw` on **12/12** tasks—exceeding 1.1B–2.7B baselines (`OPT-1.3B`, `TinyLlama-1.1B`, `Phi-2-2.7B`, `Gemma-2-2.6B`) and closely approaching `Llama-3-8B` (**67.22%**).
-4. **Post-Hoc LoRA Merging (Independent Branch B):**
-   - **Block-Concat WiSE-FT** ($\alpha = 0.50$, `62.07%`) and **SVD-Aligned DARE-TIES** ($p = 0.65$, `62.33%`) demonstrate retraining-free cross-rank adapter fusion (`r=16` + `r=64`).
+- **Strict Comparison Boundary:** Phases 1–2 (`57.80% → 59.06%`) operate under **Pure Distillation** (`Unseen FSA`, matching the original SentiKD paper setting). Phases 3–4 (`63.82% → 67.28%`) operate under **In-Domain SFT + Distillation Replay** (human-gold `train.json` with 0% SHA-256 test/dev leakage) to measure single-model Sub-1B capacity.
+- **Chunked Target-Only Cross-Entropy (`C = 128`) & PM-SN-SeqKD:** Computes `fp32` Cross-Entropy strictly on valid target tokens (`y != -100`) in 128-token chunks with per-sample normalization, capping peak VRAM at ~12.4 GB on Tesla T4 (15 GB) and unlocking 7-module LoRA `r = 64` (`α = 128`).
+- **Format-Aligned 4-Shot Replay (`Only 4-Shot`, `67.28%`, 3-seed `66.68 ± 0.57%`):** Resolves 0-shot/4-shot train–test mismatch without distorting natural class priors, outperforming `0-Shot Upsample` (`+3.83 pp`, $p < 0.0001$), `Pure In-Domain SFT` (`+1.78 pp`, $p < 0.0001$), `LoRA r = 16` (`+4.88 pp`, $p < 0.0001$), and post-hoc Branch B merging (`SVD-DARE-TIES +4.95 pp`, `WiSE-FT +5.21 pp`, $p < 0.0001$).
+- **Cross-Backbone Validation & Capacity Threshold:** Same pipeline lifts `Qwen2.5-0.5B` by `+15.81 pp` (`45.72% → 61.53%`; Pure SFT `61.73%`, $p = 0.5368$ ns) and `Llama-3.2-1B` by `+17.34 pp` (`50.11% → 67.44%`, exceeding published SentiKD `60.77%`). Auxiliary distillation data yields significant MSA gains at $\ge 0.6\text{B}$ ($p < 0.0001$) but not at $0.5\text{B}$ ($p = 0.5368$).
 
 ---
 
 ## Main Results on Full SentiBench (12/12 Tasks, $N = 11,974$)
 
-| Configuration (`Qwen3-0.6B`) | IMDb | Yelp2 | SST2 | Twitter | Irony | Emoti. | Stance | Intim. | ATSA | ACSA | ASQP | SSA | **Avg-12 F1** |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Base Raw` | 82.75 | 90.20 | 87.37 | 48.73 | 62.54 | 59.75 | 61.55 | 34.01 | 36.57 | 36.73 | 9.59 | 18.47 | **52.36** |
-| `Stage 1: PM-SN-SeqKD` | 89.20 | 95.30 | 87.81 | 62.89 | 63.70 | 64.93 | 61.18 | 41.00 | 45.69 | 49.07 | 21.86 | 24.47 | **58.92** |
-| `Stage 2: Cascaded-TAKD-FSA` | 86.26 | 93.19 | 89.07 | 50.67 | 65.58 | 66.52 | 64.26 | 38.07 | 57.64 | 70.64 | 42.19 | 41.78 | **63.82** |
-| `Stage 3: FCB-Replay (seed 42)` | 90.10 | 95.80 | 90.61 | 63.16 | 64.45 | 69.10 | 72.18 | 46.63 | 57.54 | 64.49 | 33.17 | 41.89 | **65.76** |
-| `FCB-Replay (3-seed Mean ± Std)` | — | — | — | — | — | — | — | — | — | — | — | — | **65.42 ± 0.85** |
-| `Branch B: SVD-DARE-TIES (p=0.65)` | 90.20 | 95.80 | 88.80 | 57.52 | 65.09 | 65.53 | 63.22 | 36.60 | 55.23 | 62.13 | 33.24 | 36.57 | **62.33** |
-| `Branch B: Block-Concat WiSE-FT (α=0.5)` | 90.10 | 95.70 | 89.30 | 59.32 | 66.08 | 64.17 | 62.73 | 36.22 | 52.87 | 61.61 | 32.16 | 34.62 | **62.07** |
+| Configuration | BSA Mean | MSA Mean | ABSA/FSA Mean | Twitter17 | Irony18 | ASQP | **Avg-12 F1 (%)** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Qwen3-0.6B Base Raw` | 77.26 | 54.46 | 25.34 | 48.73 | 62.54 | 9.59 | **52.36** |
+| `Phase 1: Pure SeqKD (r=16, Unseen FSA)` | 83.86 | 60.17 | 29.37 | 60.96 | 68.15 | 12.58 | **57.80** |
+| `Phase 2: ICLDist + Task Policy (Unseen FSA)` | 86.02 | 60.62 | 30.56 | 66.80 | 65.74 | 12.70 | **59.06** |
+| `Phase 3: Human-Gold FSA (r=64, 0-Shot Replay)` | 81.20 | 58.39 | 51.88 | 49.04 | 66.27 | 34.69 | **63.82** |
+| `Phase 4a: FCB-Replay (r=64, seed 42 / 3-seed)` | 84.92 | 63.09 | 49.27 | 63.16 | 64.45 | 33.17 | **65.76** *(65.42 ± 0.85)* |
+| `Phase 4b: Only 4-Shot (r=64, seed 42 / 3-seed)` | 85.86 | 60.54 | **55.44** | 66.58 | 51.43 | 40.58 | **67.28** *(66.68 ± 0.57)* |
+| `Ablation: Pure In-Domain SFT (Qwen3-0.6B, no 80k)` | 86.29 | 54.57 | 55.64 | 67.98 | 39.98 | 42.84 | **65.50** |
+| `Branch B: Block-Concat WiSE-FT (r=80)` / `SVD-DARE-TIES (r=64)` | 83.73 / 83.08 | 58.52 / 57.61 | 43.96 / 46.29 | 59.32 / 57.52 | 66.01 / 65.09 | 26.90 / 31.21 | **62.07 / 62.33** |
+| `Cross-Gen: Qwen2.5-0.5B Base → Only 4-Shot / Pure SFT` | 77.47 → 85.59 | 46.21 → 49.59 | 13.48 → 49.41 | 68.96 | 37.63 | 39.45 | **45.72 → 61.53 / 61.73** |
+| `Cross-Arch: Llama-3.2-1B Base → Only 4-Shot` | 82.72 → **88.31** | 43.95 → **61.63** | 23.66 → 52.39 | **70.78** | **66.37** | 38.96 | **50.11 → 67.44** |
 
-Full per-task metrics (including `Only 4-Shot` `67.28%`, `Only Upsample` `63.45%`, `r=16` `62.40%`, `r=32` `64.45%`, `seeds 43/44`) are stored in [`results/benchmark_summary.json`](results/benchmark_summary.json).
-
----
-
-## Repository Structure
-
-```text
-├── configs/                  # Task registry & zero-leakage SHA-256 test manifest
-├── notebooks/                # End-to-end Colab/Kaggle reproduction notebook (!python)
-├── results/                  # Consolidated 12-task benchmark results & SHA-256 manifest
-├── src/
-│   ├── data/                 # 5-gate IFD corpus builder & FCB-Replay data balancer
-│   ├── training/             # Sliced Target Logits + PM-SN-SeqKD / TAKD / FCB-Replay
-│   ├── merging/              # Block-Concat WiSE-FT & SVD-Aligned DARE-TIES
-│   └── evaluation/           # Unified 12-task SentiBench evaluator & Contextual Calibration
-├── LICENSE                   # MIT License
-└── requirements.txt
-```
+Full Stratified Paired Bootstrap significance results ($B = 10,000$, max parity diff `0.0050 pp`) are stored in [`results/statistical_significance_audit.json`](results/statistical_significance_audit.json).
 
 ---
 
-## Quickstart
+## Quickstart (Single Dataset, Full 12/12, Base & Original Paper Distilled Models)
 
-### 1. Installation
+### 1. Install Dependencies & Download Official SentiBench Datasets
 ```bash
 pip install -r requirements.txt
+python -m src.data.download_sentibench_datasets --output_dir ./datasets
 ```
 
-### 2. Download Published Adapters, Curated Inputs & Manifests
+### 2. Download Published LoRA Adapters
 ```bash
 python -c "from huggingface_hub import snapshot_download; snapshot_download('nguyendevwk/qwen3-0.6b-sentibench-distill', local_dir='./hf_artifacts')"
 ```
 
-### 3. Evaluate on Full SentiBench (12/12 Tasks)
+### 3. Single-Dataset Evaluation (`--tasks`)
 ```bash
+# Evaluate a single dataset (e.g. sc/sst2 or absa/asqp_rest16)
 python -m src.evaluation.run_sentibench \
   --model_name_or_path Qwen/Qwen3-0.6B \
   --adapter ./hf_artifacts/checkpoints/fcb_replay_r64_seed42 \
   --datasets_dir ./datasets \
-  --output_dir ./results/eval_fcb_replay \
-  --policy raw \
-  --seed 42
+  --output_dir ./results/single_asqp \
+  --tasks absa/asqp_rest16 \
+  --gpu_id 0 --policy raw --seed 42
 ```
 
-### 4. Interactive Notebook
-See [`notebooks/Reproduce_Sub1B_SentiBench.ipynb`](notebooks/Reproduce_Sub1B_SentiBench.ipynb) for `!python` cell-by-cell execution of evaluation, 3-stage training, and post-hoc adapter merging.
+### 4. Full 12/12 Evaluation (Base, Original Paper Distilled, or LoRA Adapter)
+```bash
+# A) Base model (omit --adapter)
+python -m src.evaluation.run_sentibench \
+  --model_name_or_path Qwen/Qwen3-0.6B \
+  --datasets_dir ./datasets --output_dir ./results/eval_base --gpu_id 0 --policy raw --seed 42
+
+# B) Original Paper Distilled Models (Zhang et al., 2025 — merged weights, omit --adapter)
+#    Options: zhang-yice/llama-3-1B-sentiment-distillation-v1
+#             zhang-yice/Qwen2.5-1.5B-sentiment-distillation-v1
+#             zhang-yice/llama-3-3B-sentiment-distillation-v1
+python -m src.evaluation.run_sentibench \
+  --model_name_or_path zhang-yice/Qwen2.5-1.5B-sentiment-distillation-v1 \
+  --datasets_dir ./datasets --output_dir ./results/eval_paper_qwen25_15b --gpu_id 0 --policy raw --seed 42
+
+# C) Proposed LoRA Adapter (Full 12/12)
+python -m src.evaluation.run_sentibench \
+  --model_name_or_path Qwen/Qwen3-0.6B \
+  --adapter ./hf_artifacts/checkpoints/fcb_replay_r64_seed42 \
+  --datasets_dir ./datasets --output_dir ./results/eval_fcb_replay --gpu_id 0 --policy raw --seed 42
+```
+
+### 5. Interactive Jupyter Notebook
+See [`notebooks/Reproduce_Sub1B_SentiBench.ipynb`](notebooks/Reproduce_Sub1B_SentiBench.ipynb) for ready-to-run cells covering all 12 individual datasets, all 3 base models, all 3 original paper distilled models, dual-GPU parallel execution, and paired bootstrap inspection.
 
 ---
 
-## Acknowledgements & Citation
-
-Our evaluation suite and task schemas build directly upon the official **SentiBench** benchmark ([HITSZ-HLT/Sentiment-Distillation](https://github.com/HITSZ-HLT/Sentiment-Distillation), [zhang-yice/sentiment-distillation-v1](https://huggingface.co/datasets/zhang-yice/sentiment-distillation-v1)):
+## Citation
 
 ```bibtex
-@article{zhang2025sentibench,
-  title={Targeted Distillation for Unified Sentiment Analysis},
-  author={Zhang, Yice and others},
-  journal={arXiv preprint arXiv:2503.03225},
+@inproceedings{zhang2025sentibench,
+  title={Targeted Distillation for Sentiment Analysis},
+  author={Zhang, Yice and Xie, Guangmin and Lin, Jianyu and Bao, Jianzhu and Wang, Qianlong and Zeng, Xi and Xu, Ruifeng},
+  booktitle={Proceedings of EMNLP},
   year={2025}
 }
 ```
