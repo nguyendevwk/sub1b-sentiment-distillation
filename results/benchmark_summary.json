@@ -1,762 +1,496 @@
 {
-  "base_raw": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": null,
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 52.355,
-    "results": {
-      "sc/sst2": {
-        "f1": 87.37,
-        "acc": 87.37,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 48.730000000000004,
-        "acc": 52.400000000000006,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 82.75,
-        "acc": 82.8,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 90.2,
-        "acc": 90.2,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 59.75,
-        "acc": 66.36,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 34.01,
-        "acc": 48.480000000000004,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 62.53999999999999,
-        "acc": 62.88,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 61.550000000000004,
-        "acc": 61.57,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 36.730000000000004,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 36.57,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 18.47,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 9.59,
-        "acc": null,
-        "status": "COMPLETED"
+  "benchmark": "SentiBench (12/12 datasets, N = 11,974 test samples)",
+  "task_order": [
+    "sc/sst2",
+    "sc/twitter",
+    "sc/imdb",
+    "sc/yelp2",
+    "multifaced/tweeteval",
+    "multifaced/intimacy",
+    "multifaced/irony18",
+    "multifaced/pstance",
+    "absa/acsa_rest16",
+    "absa/atsa_rest16",
+    "absa/opener",
+    "absa/asqp_rest16"
+  ],
+  "runs": {
+    "qwen3_06b_base_raw": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "docs/BENCHMARK_LEDGER.md (LOCKED_VERIFIED)",
+      "avg12_f1": 52.36,
+      "bsa_mean": 77.26,
+      "msa_mean": 54.46,
+      "fsa_mean": 25.34,
+      "tasks": {
+        "sc/sst2": 87.37,
+        "sc/twitter": 48.73,
+        "sc/imdb": 82.75,
+        "sc/yelp2": 90.2,
+        "multifaced/tweeteval": 59.75,
+        "multifaced/intimacy": 34.01,
+        "multifaced/irony18": 62.54,
+        "multifaced/pstance": 61.55,
+        "absa/acsa_rest16": 36.73,
+        "absa/atsa_rest16": 36.57,
+        "absa/opener": 18.47,
+        "absa/asqp_rest16": 9.59
+      }
+    },
+    "qwen3_06b_phase2_task_policy": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "docs/BENCHMARK_LEDGER.md (LOCKED_VERIFIED)",
+      "avg12_f1": 59.07,
+      "bsa_mean": 86.02,
+      "msa_mean": 60.62,
+      "fsa_mean": 30.55,
+      "tasks": {
+        "sc/sst2": 91.49,
+        "sc/twitter": 66.8,
+        "sc/imdb": 89.7,
+        "sc/yelp2": 96.1,
+        "multifaced/tweeteval": 68.83,
+        "multifaced/intimacy": 42.04,
+        "multifaced/irony18": 65.74,
+        "multifaced/pstance": 65.87,
+        "absa/acsa_rest16": 43.7,
+        "absa/atsa_rest16": 43.43,
+        "absa/opener": 22.39,
+        "absa/asqp_rest16": 12.7
+      }
+    },
+    "stage1_champion": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/stage1_champion/summary.json",
+      "avg12_f1": 57.8,
+      "bsa_mean": 83.86,
+      "msa_mean": 60.17,
+      "fsa_mean": 29.37,
+      "tasks": {
+        "sc/sst2": 89.2,
+        "sc/twitter": 60.96,
+        "sc/imdb": 89.29,
+        "sc/yelp2": 96.0,
+        "multifaced/tweeteval": 68.93,
+        "multifaced/intimacy": 38.05,
+        "multifaced/irony18": 68.15,
+        "multifaced/pstance": 65.55,
+        "absa/acsa_rest16": 41.69,
+        "absa/atsa_rest16": 42.63,
+        "absa/opener": 20.59,
+        "absa/asqp_rest16": 12.58
+      }
+    },
+    "fsa_takd_r64": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/fsa_takd_r64/summary.json",
+      "avg12_f1": 63.82,
+      "bsa_mean": 81.2,
+      "msa_mean": 58.39,
+      "fsa_mean": 51.88,
+      "tasks": {
+        "sc/sst2": 91.37,
+        "sc/twitter": 49.04,
+        "sc/imdb": 88.88,
+        "sc/yelp2": 95.5,
+        "multifaced/tweeteval": 66.4,
+        "multifaced/intimacy": 35.49,
+        "multifaced/irony18": 66.27,
+        "multifaced/pstance": 65.4,
+        "absa/acsa_rest16": 68.26,
+        "absa/atsa_rest16": 59.53,
+        "absa/opener": 45.04,
+        "absa/asqp_rest16": 34.69
+      }
+    },
+    "fsa_balanced_v4_r64": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/fsa_balanced_v4_r64/summary.json",
+      "avg12_f1": 65.76,
+      "bsa_mean": 84.92,
+      "msa_mean": 63.09,
+      "fsa_mean": 49.27,
+      "tasks": {
+        "sc/sst2": 90.61,
+        "sc/twitter": 63.16,
+        "sc/imdb": 90.1,
+        "sc/yelp2": 95.8,
+        "multifaced/tweeteval": 69.1,
+        "multifaced/intimacy": 46.63,
+        "multifaced/irony18": 64.45,
+        "multifaced/pstance": 72.18,
+        "absa/acsa_rest16": 64.49,
+        "absa/atsa_rest16": 57.54,
+        "absa/opener": 41.89,
+        "absa/asqp_rest16": 33.17
+      }
+    },
+    "ablation_v4_only_4shot": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_only_4shot/summary.json",
+      "avg12_f1": 67.28,
+      "bsa_mean": 85.86,
+      "msa_mean": 60.54,
+      "fsa_mean": 55.44,
+      "tasks": {
+        "sc/sst2": 91.27,
+        "sc/twitter": 66.58,
+        "sc/imdb": 90.4,
+        "sc/yelp2": 95.2,
+        "multifaced/tweeteval": 73.89,
+        "multifaced/intimacy": 48.99,
+        "multifaced/irony18": 51.43,
+        "multifaced/pstance": 67.84,
+        "absa/acsa_rest16": 69.83,
+        "absa/atsa_rest16": 64.56,
+        "absa/opener": 46.77,
+        "absa/asqp_rest16": 40.58
+      }
+    },
+    "ablation_v4_only_4shot_seed43": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_only_4shot_seed43/summary.json",
+      "avg12_f1": 66.6,
+      "bsa_mean": 85.86,
+      "msa_mean": 60.38,
+      "fsa_mean": 53.56,
+      "tasks": {
+        "sc/sst2": 89.39,
+        "sc/twitter": 68.23,
+        "sc/imdb": 89.3,
+        "sc/yelp2": 96.5,
+        "multifaced/tweeteval": 75.87,
+        "multifaced/intimacy": 43.51,
+        "multifaced/irony18": 55.17,
+        "multifaced/pstance": 66.98,
+        "absa/acsa_rest16": 67.89,
+        "absa/atsa_rest16": 63.65,
+        "absa/opener": 43.32,
+        "absa/asqp_rest16": 39.37
+      }
+    },
+    "ablation_v4_only_4shot_seed44": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_only_4shot_seed44/summary.json",
+      "avg12_f1": 66.16,
+      "bsa_mean": 86.59,
+      "msa_mean": 56.31,
+      "fsa_mean": 55.57,
+      "tasks": {
+        "sc/sst2": 91.21,
+        "sc/twitter": 67.93,
+        "sc/imdb": 90.6,
+        "sc/yelp2": 96.6,
+        "multifaced/tweeteval": 75.0,
+        "multifaced/intimacy": 40.82,
+        "multifaced/irony18": 44.56,
+        "multifaced/pstance": 64.86,
+        "absa/acsa_rest16": 70.75,
+        "absa/atsa_rest16": 62.82,
+        "absa/opener": 46.89,
+        "absa/asqp_rest16": 41.82
+      }
+    },
+    "ablation_v4_pure_sft_r64": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_pure_sft_r64/summary.json",
+      "avg12_f1": 65.5,
+      "bsa_mean": 86.29,
+      "msa_mean": 54.57,
+      "fsa_mean": 55.64,
+      "tasks": {
+        "sc/sst2": 91.98,
+        "sc/twitter": 67.98,
+        "sc/imdb": 89.19,
+        "sc/yelp2": 96.0,
+        "multifaced/tweeteval": 71.6,
+        "multifaced/intimacy": 40.15,
+        "multifaced/irony18": 39.98,
+        "multifaced/pstance": 66.55,
+        "absa/acsa_rest16": 70.09,
+        "absa/atsa_rest16": 63.54,
+        "absa/opener": 46.1,
+        "absa/asqp_rest16": 42.84
+      }
+    },
+    "ablation_v4_only_upsample": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_only_upsample/summary.json",
+      "avg12_f1": 63.45,
+      "bsa_mean": 82.84,
+      "msa_mean": 57.37,
+      "fsa_mean": 50.12,
+      "tasks": {
+        "sc/sst2": 91.6,
+        "sc/twitter": 54.48,
+        "sc/imdb": 88.99,
+        "sc/yelp2": 96.3,
+        "multifaced/tweeteval": 69.89,
+        "multifaced/intimacy": 41.79,
+        "multifaced/irony18": 59.71,
+        "multifaced/pstance": 58.1,
+        "absa/acsa_rest16": 64.46,
+        "absa/atsa_rest16": 58.28,
+        "absa/opener": 41.62,
+        "absa/asqp_rest16": 36.13
+      }
+    },
+    "ablation_v4_r16": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_r16/summary.json",
+      "avg12_f1": 62.4,
+      "bsa_mean": 81.92,
+      "msa_mean": 61.65,
+      "fsa_mean": 43.63,
+      "tasks": {
+        "sc/sst2": 90.83,
+        "sc/twitter": 53.03,
+        "sc/imdb": 88.5,
+        "sc/yelp2": 95.3,
+        "multifaced/tweeteval": 63.12,
+        "multifaced/intimacy": 45.89,
+        "multifaced/irony18": 69.7,
+        "multifaced/pstance": 67.89,
+        "absa/acsa_rest16": 58.31,
+        "absa/atsa_rest16": 52.21,
+        "absa/opener": 35.44,
+        "absa/asqp_rest16": 28.57
+      }
+    },
+    "ablation_v4_r32": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_r32/summary.json",
+      "avg12_f1": 64.45,
+      "bsa_mean": 82.86,
+      "msa_mean": 62.98,
+      "fsa_mean": 47.49,
+      "tasks": {
+        "sc/sst2": 90.38,
+        "sc/twitter": 56.57,
+        "sc/imdb": 89.6,
+        "sc/yelp2": 94.9,
+        "multifaced/tweeteval": 71.14,
+        "multifaced/intimacy": 43.79,
+        "multifaced/irony18": 68.52,
+        "multifaced/pstance": 68.47,
+        "absa/acsa_rest16": 62.25,
+        "absa/atsa_rest16": 55.69,
+        "absa/opener": 39.52,
+        "absa/asqp_rest16": 32.52
+      }
+    },
+    "ablation_v4_r64_seed43": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_r64_seed43/summary.json",
+      "avg12_f1": 66.04,
+      "bsa_mean": 83.16,
+      "msa_mean": 60.39,
+      "fsa_mean": 54.56,
+      "tasks": {
+        "sc/sst2": 88.69,
+        "sc/twitter": 64.05,
+        "sc/imdb": 87.31,
+        "sc/yelp2": 92.58,
+        "multifaced/tweeteval": 76.62,
+        "multifaced/intimacy": 43.06,
+        "multifaced/irony18": 51.24,
+        "multifaced/pstance": 70.65,
+        "absa/acsa_rest16": 69.43,
+        "absa/atsa_rest16": 62.98,
+        "absa/opener": 45.57,
+        "absa/asqp_rest16": 40.27
+      }
+    },
+    "ablation_v4_r64_seed44": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/ablation_v4_r64_seed44/summary.json",
+      "avg12_f1": 64.45,
+      "bsa_mean": 84.43,
+      "msa_mean": 56.11,
+      "fsa_mean": 52.81,
+      "tasks": {
+        "sc/sst2": 91.04,
+        "sc/twitter": 65.41,
+        "sc/imdb": 87.39,
+        "sc/yelp2": 93.89,
+        "multifaced/tweeteval": 77.38,
+        "multifaced/intimacy": 40.86,
+        "multifaced/irony18": 39.02,
+        "multifaced/pstance": 67.19,
+        "absa/acsa_rest16": 68.93,
+        "absa/atsa_rest16": 57.51,
+        "absa/opener": 45.91,
+        "absa/asqp_rest16": 38.9
+      }
+    },
+    "wise_ft_r80_a50": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/wise_ft_r80_a50/summary.json",
+      "avg12_f1": 62.07,
+      "bsa_mean": 83.73,
+      "msa_mean": 58.52,
+      "fsa_mean": 43.96,
+      "tasks": {
+        "sc/sst2": 89.3,
+        "sc/twitter": 59.32,
+        "sc/imdb": 90.1,
+        "sc/yelp2": 96.2,
+        "multifaced/tweeteval": 67.03,
+        "multifaced/intimacy": 36.74,
+        "multifaced/irony18": 66.01,
+        "multifaced/pstance": 64.3,
+        "absa/acsa_rest16": 60.86,
+        "absa/atsa_rest16": 54.88,
+        "absa/opener": 33.21,
+        "absa/asqp_rest16": 26.9
+      }
+    },
+    "dare_ties_svd_r64": {
+      "model": "Qwen/Qwen3-0.6B",
+      "source": "results/dare_ties_svd_r64/summary.json",
+      "avg12_f1": 62.33,
+      "bsa_mean": 83.08,
+      "msa_mean": 57.61,
+      "fsa_mean": 46.29,
+      "tasks": {
+        "sc/sst2": 88.8,
+        "sc/twitter": 57.52,
+        "sc/imdb": 90.2,
+        "sc/yelp2": 95.8,
+        "multifaced/tweeteval": 65.53,
+        "multifaced/intimacy": 36.6,
+        "multifaced/irony18": 65.09,
+        "multifaced/pstance": 63.22,
+        "absa/acsa_rest16": 62.13,
+        "absa/atsa_rest16": 55.23,
+        "absa/opener": 36.57,
+        "absa/asqp_rest16": 31.21
+      }
+    },
+    "qwen25_05b_base": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "results/qwen25_05b_base/summary.json",
+      "avg12_f1": 45.72,
+      "bsa_mean": 77.47,
+      "msa_mean": 46.21,
+      "fsa_mean": 13.48,
+      "tasks": {
+        "sc/sst2": 88.45,
+        "sc/twitter": 46.6,
+        "sc/imdb": 83.47,
+        "sc/yelp2": 91.37,
+        "multifaced/tweeteval": 52.73,
+        "multifaced/intimacy": 32.51,
+        "multifaced/irony18": 38.73,
+        "multifaced/pstance": 60.88,
+        "absa/acsa_rest16": 17.15,
+        "absa/atsa_rest16": 20.93,
+        "absa/opener": 10.24,
+        "absa/asqp_rest16": 5.6
+      }
+    },
+    "qwen25_05b_only_4shot_r64": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "results/qwen25_05b_only_4shot_r64/summary.json",
+      "avg12_f1": 61.53,
+      "bsa_mean": 85.59,
+      "msa_mean": 49.59,
+      "fsa_mean": 49.41,
+      "tasks": {
+        "sc/sst2": 90.49,
+        "sc/twitter": 68.96,
+        "sc/imdb": 88.31,
+        "sc/yelp2": 94.6,
+        "multifaced/tweeteval": 72.19,
+        "multifaced/intimacy": 26.05,
+        "multifaced/irony18": 37.63,
+        "multifaced/pstance": 62.51,
+        "absa/acsa_rest16": 62.91,
+        "absa/atsa_rest16": 55.48,
+        "absa/opener": 39.78,
+        "absa/asqp_rest16": 39.45
+      }
+    },
+    "qwen25_05b_pure_sft_r64": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "source": "results/qwen25_05b_pure_sft_r64/summary.json",
+      "avg12_f1": 61.73,
+      "bsa_mean": 85.74,
+      "msa_mean": 49.84,
+      "fsa_mean": 49.61,
+      "tasks": {
+        "sc/sst2": 91.87,
+        "sc/twitter": 66.91,
+        "sc/imdb": 90.29,
+        "sc/yelp2": 93.9,
+        "multifaced/tweeteval": 74.83,
+        "multifaced/intimacy": 26.05,
+        "multifaced/irony18": 37.58,
+        "multifaced/pstance": 60.88,
+        "absa/acsa_rest16": 62.04,
+        "absa/atsa_rest16": 56.62,
+        "absa/opener": 40.43,
+        "absa/asqp_rest16": 39.36
+      }
+    },
+    "llama32_1b_base": {
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "source": "results/llama32_1b_base/summary.json",
+      "avg12_f1": 50.11,
+      "bsa_mean": 82.72,
+      "msa_mean": 43.95,
+      "fsa_mean": 23.66,
+      "tasks": {
+        "sc/sst2": 89.88,
+        "sc/twitter": 58.69,
+        "sc/imdb": 87.49,
+        "sc/yelp2": 94.8,
+        "multifaced/tweeteval": 56.98,
+        "multifaced/intimacy": 24.32,
+        "multifaced/irony18": 34.48,
+        "multifaced/pstance": 60.02,
+        "absa/acsa_rest16": 33.32,
+        "absa/atsa_rest16": 37.07,
+        "absa/opener": 17.63,
+        "absa/asqp_rest16": 6.61
+      }
+    },
+    "llama32_1b_only_4shot_r64": {
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "source": "results/llama32_1b_only_4shot_r64/summary.json",
+      "avg12_f1": 67.44,
+      "bsa_mean": 88.31,
+      "msa_mean": 61.63,
+      "fsa_mean": 52.39,
+      "tasks": {
+        "sc/sst2": 92.86,
+        "sc/twitter": 70.78,
+        "sc/imdb": 91.99,
+        "sc/yelp2": 97.6,
+        "multifaced/tweeteval": 75.17,
+        "multifaced/intimacy": 40.42,
+        "multifaced/irony18": 66.37,
+        "multifaced/pstance": 64.58,
+        "absa/acsa_rest16": 65.26,
+        "absa/atsa_rest16": 63.02,
+        "absa/opener": 42.31,
+        "absa/asqp_rest16": 38.96
       }
     }
   },
-  "stage2_takd_fsa_r64": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/fsa_takd_r64/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 63.8225,
-    "results": {
-      "sc/sst2": {
-        "f1": 91.36999999999999,
-        "acc": 91.38,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 49.04,
-        "acc": 52.400000000000006,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 88.88000000000001,
-        "acc": 88.9,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 95.5,
-        "acc": 95.5,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 66.4,
-        "acc": 72.2,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 35.49,
-        "acc": 50.24999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 66.27,
-        "acc": 69.64,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 65.4,
-        "acc": 66.67,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 68.26,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 59.53000000000001,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 45.04,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 34.69,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
+  "calibration_ablation_deltas_pp": {
+    "sc/sst2": 1.49,
+    "absa/asqp_rest16": 0.27,
+    "absa/atsa_rest16": 3.75,
+    "multifaced/pstance": -0.32,
+    "multifaced/tweeteval": -0.78,
+    "multifaced/irony18": -9.7,
+    "sc/twitter": -16.32,
+    "multifaced/intimacy": -20.55
   },
-  "fcb_replay_r64_seed42": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/fsa_balanced_v4_r64/best_dev_adapter",
-    "dataset": "data/fsa_balanced_v4_11k.jsonl",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 65.76,
-    "results": {
-      "sc/sst2": {
-        "f1": 90.61,
-        "acc": 90.61,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 63.16,
-        "acc": 64.2,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 90.1,
-        "acc": 90.1,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 95.8,
-        "acc": 95.8,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 69.1,
-        "acc": 75.4,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 46.63,
-        "acc": 65.91,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 64.45,
-        "acc": 68.11,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 72.18,
-        "acc": 72.83,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 64.49,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 57.54,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 41.89,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 33.17,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "fcb_replay_r64_seed43": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/ablation_v4_r64_seed43/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 66.03750000000001,
-    "results": {
-      "sc/sst2": {
-        "f1": 88.69,
-        "acc": 88.74,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 64.05,
-        "acc": 64.3,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 87.31,
-        "acc": 87.4,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 92.58,
-        "acc": 92.60000000000001,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 76.62,
-        "acc": 79.38,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 43.059999999999995,
-        "acc": 66.41,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 51.239999999999995,
-        "acc": 65.42999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 70.65,
-        "acc": 71.07,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 69.43,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 62.980000000000004,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 45.57,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 40.27,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "fcb_replay_r64_seed44": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/ablation_v4_r64_seed44/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 64.4525,
-    "results": {
-      "sc/sst2": {
-        "f1": 91.03999999999999,
-        "acc": 91.05,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 65.41,
-        "acc": 65.3,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 87.39,
-        "acc": 87.4,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 93.89,
-        "acc": 93.89999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 77.38000000000001,
-        "acc": 80.01,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 40.86,
-        "acc": 66.41,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 39.019999999999996,
-        "acc": 60.84,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 67.19000000000001,
-        "acc": 69.45,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 68.93,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 57.50999999999999,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 45.910000000000004,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 38.9,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "ablation_only_4shot": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/ablation_v4_only_4shot/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 67.27833333333334,
-    "results": {
-      "sc/sst2": {
-        "f1": 91.27,
-        "acc": 91.27,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 66.58,
-        "acc": 66.60000000000001,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 90.4,
-        "acc": 90.4,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 95.19999999999999,
-        "acc": 95.19999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 73.89,
-        "acc": 78.25,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 48.99,
-        "acc": 69.19,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 51.43,
-        "acc": 65.42999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 67.84,
-        "acc": 69.31,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 69.83,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 64.56,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 46.77,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 40.58,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "ablation_only_upsample": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/ablation_v4_only_upsample/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 63.44583333333333,
-    "results": {
-      "sc/sst2": {
-        "f1": 91.60000000000001,
-        "acc": 91.60000000000001,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 54.48,
-        "acc": 56.599999999999994,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 88.99000000000001,
-        "acc": 89.0,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 96.3,
-        "acc": 96.3,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 69.89,
-        "acc": 76.71,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 41.79,
-        "acc": 67.93,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 59.709999999999994,
-        "acc": 68.11,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 58.099999999999994,
-        "acc": 64.02,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 64.46,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 58.28,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 41.620000000000005,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 36.13,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "ablation_r16": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/ablation_v4_r16/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 62.399166666666666,
-    "results": {
-      "sc/sst2": {
-        "f1": 90.83,
-        "acc": 90.83,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 53.03,
-        "acc": 55.900000000000006,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 88.5,
-        "acc": 88.5,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 95.3,
-        "acc": 95.3,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 63.12,
-        "acc": 72.91,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 45.89,
-        "acc": 62.629999999999995,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 69.69999999999999,
-        "acc": 72.07000000000001,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 67.89,
-        "acc": 68.28999999999999,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 58.309999999999995,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 52.21,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 35.44,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 28.57,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "ablation_r32": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/ablation_v4_r32/best_dev_adapter",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 64.44583333333334,
-    "results": {
-      "sc/sst2": {
-        "f1": 90.38000000000001,
-        "acc": 90.39,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 56.57,
-        "acc": 58.4,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 89.60000000000001,
-        "acc": 89.60000000000001,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 94.89999999999999,
-        "acc": 94.89999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 71.14,
-        "acc": 77.34,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 43.79,
-        "acc": 64.64999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 68.52000000000001,
-        "acc": 72.07000000000001,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 68.47,
-        "acc": 68.47,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 62.25000000000001,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 55.69,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 39.519999999999996,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 32.519999999999996,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "branch_b_dare_ties_svd_r64": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/dare_ties_svd_r64",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 62.324999999999996,
-    "results": {
-      "sc/sst2": {
-        "f1": 88.8,
-        "acc": 88.85,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 57.52,
-        "acc": 58.9,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 90.2,
-        "acc": 90.2,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 95.8,
-        "acc": 95.8,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 65.53,
-        "acc": 71.64,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 36.6,
-        "acc": 50.24999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 65.09,
-        "acc": 66.71000000000001,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 63.22,
-        "acc": 63.56,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 62.129999999999995,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 55.230000000000004,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 36.57,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 31.209999999999997,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
-  },
-  "branch_b_wise_ft_r80_a50": {
-    "model": "Qwen/Qwen3-0.6B",
-    "adapter": "checkpoints/wise_ft_r80_a50",
-    "total_datasets": 12,
-    "completed_datasets": 12,
-    "avg12_f1": 62.07083333333333,
-    "results": {
-      "sc/sst2": {
-        "f1": 89.3,
-        "acc": 89.35,
-        "status": "COMPLETED"
-      },
-      "sc/twitter": {
-        "f1": 59.31999999999999,
-        "acc": 60.5,
-        "status": "COMPLETED"
-      },
-      "sc/imdb": {
-        "f1": 90.10000000000001,
-        "acc": 90.10000000000001,
-        "status": "COMPLETED"
-      },
-      "sc/yelp2": {
-        "f1": 96.2,
-        "acc": 96.2,
-        "status": "COMPLETED"
-      },
-      "multifaced/tweeteval": {
-        "f1": 67.03,
-        "acc": 72.55,
-        "status": "COMPLETED"
-      },
-      "multifaced/intimacy": {
-        "f1": 36.74,
-        "acc": 50.24999999999999,
-        "status": "COMPLETED"
-      },
-      "multifaced/irony18": {
-        "f1": 66.01,
-        "acc": 67.47,
-        "status": "COMPLETED"
-      },
-      "multifaced/pstance": {
-        "f1": 64.3,
-        "acc": 65.03999999999999,
-        "status": "COMPLETED"
-      },
-      "absa/acsa_rest16": {
-        "f1": 60.86,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/atsa_rest16": {
-        "f1": 54.879999999999995,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/opener": {
-        "f1": 33.21,
-        "acc": null,
-        "status": "COMPLETED"
-      },
-      "absa/asqp_rest16": {
-        "f1": 26.900000000000002,
-        "acc": null,
-        "status": "COMPLETED"
-      }
-    }
+  "paper_references": {
+    "paper_llama32_1b_distill_avg12": 60.77,
+    "paper_qwen25_15b_base_avg12": 58.29,
+    "paper_qwen25_15b_distill_avg12": 64.01
   }
 }
